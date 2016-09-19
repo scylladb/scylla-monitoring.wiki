@@ -111,7 +111,7 @@ Then run the exporter on the log file:
 tail -f hiccup.log | jhiccup_exporter
 ```
 
-It will export the following collectd metric:
+It will export the following collectd metric (maximum delay in milliseconds):
 
 ```
 jhiccup-0/gauge-hiccup_max
