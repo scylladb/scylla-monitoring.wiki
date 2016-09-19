@@ -28,7 +28,7 @@ Save the following script as `jhiccup_exporter`, make executable, and put on `PA
 #
 #    tail -f hiccup.log | ./jhiccup_exporter
 #
-# Exports the following metrics:
+# Exports the following metrics (in milliseconds):
 #
 #    jhiccup-0/gauge-hiccup_max
 #
