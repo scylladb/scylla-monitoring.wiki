@@ -25,6 +25,8 @@ file `/etc/systemd/system/scylla-monitoring.service`
 ```
 [Unit]
 Description=Start Scylla Monitoring
+After=docker.service
+Requires=docker.service
 
 [Service]
 Type=oneshot
