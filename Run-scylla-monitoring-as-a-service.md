@@ -2,7 +2,7 @@ The following is a naive example of running scylla monitoring as a service.
 Note that using it as is will **remove** all data on service restart!
 To fix, either use the -d to keep the data out of the Docker instance, or stop and start the docker instances instead of killing and removing them
 
-file `usr/bin/scylla-monitoring`
+file `/usr/bin/scylla-monitoring`
 ```
 #!/bin/sh                                                                                                                                                                                                          
 
@@ -20,7 +20,7 @@ case $1 in
 esac
 ```
 
-file `/etc/systemd/system/monitoring.service`
+file `/etc/systemd/system/scylla-monitoring.service`
 
 ```
 [Unit]
@@ -35,4 +35,14 @@ RemainAfterExit=yes
 
 [Install]
 WantedBy=multi-user.target
+```
+
+Start the service
+```
+sudo systemctl start scylla-monitoring
+```
+
+Enable it at init
+```
+sudo systemctl enable scylla-monitoring.service
 ```
