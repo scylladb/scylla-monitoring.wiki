@@ -1,3 +1,5 @@
+## Adding a dashboard
+** See the template section for templating your dashboards **
 The easiest way to update a Grafana dashboard is using the GUI.
 The project dashboard files are stored under [grafana dir](https://github.com/scylladb/scylla-grafana-monitoring/tree/master/grafana), and push to Grafana using REST. 
 Take the following steps to export your new dashboard design to the project files:
@@ -27,3 +29,5 @@ Take the following steps to export your new dashboard design to the project file
   ```
 
 5. send a pull request with the new dashboard
+
+### Using templated Dashboard
