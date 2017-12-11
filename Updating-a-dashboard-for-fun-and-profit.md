@@ -31,4 +31,14 @@ Take the following steps to export your new dashboard design to the project file
 5. send a pull request with the new dashboard
 
 ### Using templated Dashboard
-To reduce the redundancy on the json format, starting from version 2.1, we added templated dashboards. 
+To reduce the redundancy on the json format, starting from version 2.1, we added templated dashboards. We use a type-file called types.json and add a `class` attribute to each json object we want to use type from.
+
+the `load-grafana.sh` script will recognize that it is a template and will use the `make_dashboards.py` utility to create the dashboard.
+
+#### make_dashboards.py
+Use the -h flag to get help information.
+
+The utility is used to create dashboards from templates, or help you update the template when working in reverse mode (the `-r` flag).
+
+
+
