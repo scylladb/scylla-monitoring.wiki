@@ -35,7 +35,7 @@ To reduce the redundancy on the json format, starting from version 2.1, we added
 
 the `load-grafana.sh` script will recognize that it is a template and will use the `make_dashboards.py` utility to create the dashboard.
 
-#### make_dashboards.py
+### make_dashboards.py
 Use the -h flag to get help information.
 
 The utility is used to create dashboards from templates, or help you update the template when working in reverse mode (the `-r` flag).
@@ -82,3 +82,10 @@ The output will be:
 ```
 
 We can see that the template added the `panels` attribute and override the `height` attribute.
+
+#### Using the reverse mode to minimize a template
+The `-r` mode in make_dashboards.py takes a dashboard and a type.json file and create a template from them.
+
+1. Copy the dashboard (not the template) you want to add entities to.
+2. Add the full entities definitions to the file (row, panels, etc').
+3. 
