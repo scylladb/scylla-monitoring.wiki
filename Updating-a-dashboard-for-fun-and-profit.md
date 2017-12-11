@@ -40,5 +40,45 @@ Use the -h flag to get help information.
 
 The utility is used to create dashboards from templates, or help you update the template when working in reverse mode (the `-r` flag).
 
+#### How to add entries to a template using make_dashboards.py
+The make_dashboards.py uses the define `class` as the base for the json object and then add or override any specific value.
 
+The types are hierarchical, so a type definition can have a class attribute and it would use those attribute as its own base definition.
 
+For example row in the type.json defined:
+```
+	"base_row": {
+		"collapse": false,
+		"editable": true
+	},
+	"row": {
+		"class": "base_row",
+		"height": "250px"
+	}
+
+```
+
+In a Template it will be used like:
+```
+{
+    "class": "row",
+    "height": "150px",
+    "panels": [
+
+    ]
+}
+```
+The output will be:
+```
+{
+    "class": "row",
+    "collapse": false,
+    "editable": true
+    "height": "150px",
+    "panels": [
+
+    ]
+}
+```
+
+We can see that the template added the `panels` attribute and override the `height` attribute.
