@@ -1,5 +1,5 @@
 ## Adding a dashboard
-** See the template section for templating your dashboards **
+**See the template section for templating your dashboards**
 The easiest way to update a Grafana dashboard is using the GUI.
 The project dashboard files are stored under [grafana dir](https://github.com/scylladb/scylla-grafana-monitoring/tree/master/grafana), and push to Grafana using REST. 
 Take the following steps to export your new dashboard design to the project files:
@@ -88,4 +88,8 @@ The `-r` mode in make_dashboards.py takes a dashboard and a type.json file and c
 
 1. Copy the dashboard (not the template) you want to add entities to.
 2. Add the full entities definitions to the file (row, panels, etc').
-3. 
+3. Add class properties to the added entities.
+4. Run make_dashboard.py with -r flag.
+5. Compare the changes between the original template and the new one.
+
+**Tip** you can use the `-kt` (key tips) flag to see where your definitions are changed from the type definitions, and make sure you did that on purpose.
