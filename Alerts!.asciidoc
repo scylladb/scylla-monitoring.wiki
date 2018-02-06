@@ -1,0 +1,10 @@
+# Alerts with Grafana and Prometheus
+The main usage of the Grafana/Prometheus is graph display of time series.
+But there are cases where it is not enough, for example, when a node is down.
+It is clearer to get a text alert that a node was down with a timestamp of when it has happened.
+
+We are going to explore the *node-down* example to explain the alert mechanism.
+
+## Components in the monitoring stack for alarms
+We use Promethes, Grafana and alertmanager for the alarms.
+
