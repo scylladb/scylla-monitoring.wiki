@@ -46,9 +46,11 @@ This is not very clear in the grafana dashboard, so we are adding an alert manag
 ### Alert Manager
 The [Alertmanager](https://prometheus.io/docs/alerting/alertmanager/) comes from prometheus.io. We use it to limit the number of alerts we get in Grafana, but make sure to learn more about its capabilities.
 
-the Alert manager can send notification via various channels like email or slack.
+The Alert manager can send notification via various channels like email or slack.
 
 It can apply an extra layer of logic on alerts to group and silence alerts.
 
 For our use case, it serves as a data source for Grafana.
+A default configuration 
 
+### Grafana
