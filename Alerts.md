@@ -55,3 +55,5 @@ A default configuration for the alertmanager is included, but you should check t
 
 ### Grafana
 Grafana 3.0 and up support the Prometheus alertmanager data source plugin. If you are using scylla containers stack, the start-all command will load the plugin for you.
+
+To see the alerts add a table panel to your dashboard
