@@ -15,7 +15,14 @@ Download the 2.x version from the [release](https://github.com/scylladb/scylla-g
 
 Unzip it in a **different** directory.
 This is important, Prometheus is not backward compatible and would not be able to use the old data.
-You can use the server definitions from the old 
+
+You can use the server definitions from the old monitoring stack.
+start the new monitoring stack (if you are using Docker, make sure you are using -g -p and -m to specify different ports)
+
+While the old system keeps on working, you can take the new up and down to make sure everything works.
+
+### Alerting Rules
+Note that alerting rules moved to a yml file format, make sure that all defined rules are taken.
 
 ## Moving to Prometheus 2.x
 Monitoring stack Version 2.0 upgrade the Prometheus version from 1.8 to 2.3. This upgrade is not backward compatible.
@@ -24,5 +31,17 @@ Prometheus Migration is cover [here](https://prometheus.io/docs/prometheus/lates
 
 Note that when using the docker containers, besides the data migration, the docker permissions were changed. This means that the permissions of the data directory will no longer work.
 
-### Alerting Rules
-Note that alerting rules moved to a yml file format, make sure that all defined rules are taken.
+If both systems are working side by side and you want to move to use the new system and need the old data do the following
+
+### Set the new system to read from the old
+In the prometheus template yaml file add:
+```
+remote_read:
+  - url: "http://{ip}:9094/api/v1/read"
+```
+Where {ip} is the ip of the old system.
+
+### Set the old system to expose the web api
+Add the command line flag ` -web.listen-address=:9094 ` to the **old**  prometheus server.
+
+In the prometheus template yaml file remove everything but the external_labels section.
