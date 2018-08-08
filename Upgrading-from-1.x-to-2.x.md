@@ -23,6 +23,7 @@ While the old system keeps on working, you can take the new up and down to make 
 
 ### Validation
 Make sure the new monitoring stack is working before moving to 2.x as your main system.
+See that the graphs return data and nodes are reachable.
 
 
 ### Alerting Rules
@@ -50,7 +51,11 @@ Add the command line flag ` -web.listen-address=:9094 ` to the **old**  promethe
 
 In the prometheus template yaml file remove everything but the external_labels section.
 
-## Rollback
-In the upgrade procedure you set up a second monitoring stack. The old monitoring stack continues to work in parallel.
+### Validate the upgrade
+You should be able to see the graphs on the new stack, make sure you see the graphs history.
+By default, prometheus retention period is 15 days, so after that period it is safe to take down the old system and remove the `remote_read` from the new prometheus configuration.
 
-To rollback, simply add bak the prometheus targets in the old system, and take down the new system.
+## Rollback
+In the upgrade procedure, you set up a second monitoring stack. The old monitoring stack continues to work in parallel.
+
+To rollback, simply add back the prometheus targets in the old system, and take down the new system.
