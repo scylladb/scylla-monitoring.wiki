@@ -21,6 +21,10 @@ start the new monitoring stack (if you are using Docker, make sure you are using
 
 While the old system keeps on working, you can take the new up and down to make sure everything works.
 
+### Validation
+Make sure the new monitoring stack is working before moving to 2.x as your main system.
+
+
 ### Alerting Rules
 Note that alerting rules moved to a yml file format, make sure that all defined rules are taken.
 
@@ -45,3 +49,8 @@ Where {ip} is the ip of the old system.
 Add the command line flag ` -web.listen-address=:9094 ` to the **old**  prometheus server.
 
 In the prometheus template yaml file remove everything but the external_labels section.
+
+## Rollback
+In the upgrade procedure you set up a second monitoring stack. The old monitoring stack continues to work in parallel.
+
+To rollback, simply add bak the prometheus targets in the old system, and take down the new system.
