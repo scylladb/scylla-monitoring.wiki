@@ -21,16 +21,16 @@ with open(sys.argv[1], "w") as data_file:
 # Uploading partial Database (applicable for Prometheus version 2.0 and higher)
 When monitoring many cores Prometheus database can grow segnificently, that can be an issue if you need to send the metrics somewhere (e.g. when you need external support with solving an issue).
 
-Luckily, Promtheus database was optimized for timeseries.
+Luckily, Prometheus database was optimized for time series.
 
 You can read about [Prometheus Storage here](https://prometheus.io/docs/prometheus/latest/storage/).
 
-When you look at you data directory, ignore the lock file and the wal directory. The othe directories with a hash-kind of name (i.e. 01BKGTZQ1SYQJTR4PB43C8PD98) are slices of up to 1GB of data.
-Check for the timestamp of the directory around the time you are intrested in.
+When you look at your data directory, ignore the lock file and the ``wal`` directory. The other directories with a hash-kind of name (i.e. 01BKGTZQ1SYQJTR4PB43C8PD98) are slices of up to 1GB of data.
+Check for the timestamp of the directory around the time you are interested in.
 
 You should transfer the entire directory (with the ``chunks`` subdirectory).
 
-## Open a partial prometheus database
-1. Create a data directory
-
+## Open a partial Prometheus database
+1. Create a data directory (assume that you created ``data`` in the current directory.
 2. Copy the directories (those with the hash names) inside it.
+3. ``start-all.sh -d `pwd`/data``
