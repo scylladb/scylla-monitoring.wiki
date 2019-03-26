@@ -35,10 +35,20 @@ To reduce the redundancy on the json format, starting from version 2.1, we added
 
 the `load-grafana.sh` script will recognize that it is a template and will use the `make_dashboards.py` utility to create the dashboard.
 
-### make_dashboards.py
+### make_dashboards.py and generate-dashboards.sh
+`make_dashboards.py` is a utility that generates dashbaords from templates or help you update the template when working in reverse mode (the `-r` flag).
+
 Use the -h flag to get help information.
 
-The utility is used to create dashboards from templates, or help you update the template when working in reverse mode (the `-r` flag).
+You can use the `make_dashboards.py` to generate a single dashboard, but it's usually easier to use the
+`generate-dashboards.sh` wrapper.
+
+When you're done changing an existing dashboard, run the `generate-dashboards.sh` with the current version,
+this will replace your existing dashboards.
+
+For example, if you are changing a dashboard in Scylla Enterprise version 2018.1 run:
+
+`generate-dashboards.sh -v 2018.1`
 
 #### How to add entries to a template using make_dashboards.py
 The make_dashboards.py uses the define `class` as the base for the json object and then add or override any specific value.
